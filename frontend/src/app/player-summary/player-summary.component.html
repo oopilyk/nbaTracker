@@ -1,1 +1,190 @@
-<div class="placeholder">Place your content here!</div>
+<div class="player-summary-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading player data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <h3>Error</h3>
+    <p>{{ error }}</p>
+    <button (click)="loadPlayerData()" class="retry-btn">Try Again</button>
+  </div>
+
+  <!-- Player Data -->
+  <div *ngIf="playerData && !loading" class="player-content">
+    <!-- Header -->
+    <div class="player-header">
+      <h1>{{ playerData.name }}</h1>
+      <div class="player-id">Player ID: {{ playerData.playerID }}</div>
+    </div>
+
+    <!-- Overall Stats -->
+    <div class="stats-section">
+      <h2>Season Totals</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPoints }}</div>
+          <div class="stat-label">Points</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalShotAttempts }}</div>
+          <div class="stat-label">Shot Attempts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPasses }}</div>
+          <div class="stat-label">Passes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPotentialAssists }}</div>
+          <div class="stat-label">Potential Assists</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalTurnovers }}</div>
+          <div class="stat-label">Turnovers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Type Breakdown -->
+    <div class="action-types-section">
+      <h2>Performance by Action Type</h2>
+      
+      <!-- Pick & Roll -->
+      <div class="action-type-card" *ngIf="playerData.pickAndRollCount > 0">
+        <h3>Pick & Roll ({{ playerData.pickAndRollCount }} actions)</h3>
+        <div class="action-stats">
+          <div class="action-stat">
+            <span class="label">Points:</span>
+            <span class="value">{{ playerData.pickAndRoll.totalPoints }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Shots:</span>
+            <span class="value">{{ playerData.pickAndRoll.totalShotAttempts }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Passes:</span>
+            <span class="value">{{ playerData.pickAndRoll.totalPasses }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Assists:</span>
+            <span class="value">{{ playerData.pickAndRoll.totalPotentialAssists }}</span>
+          </div>
+        </div>
+        
+        <!-- Shot Chart for Pick & Roll -->
+        <div class="shot-chart" *ngIf="playerData.pickAndRoll.shots.length > 0">
+          <h4>Shot Locations</h4>
+          <div class="court">
+            <div 
+              *ngFor="let shot of playerData.pickAndRoll.shots" 
+              class="shot-dot"
+              [class.made]="shot.points > 0"
+              [class.missed]="shot.points === 0"
+              [style.left.px]="shot.loc[0] * 8 + 200"
+              [style.top.px]="shot.loc[1] * 8 + 50"
+              [title]="shot.points + ' points'">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Isolation -->
+      <div class="action-type-card" *ngIf="playerData.isolationCount > 0">
+        <h3>Isolation ({{ playerData.isolationCount }} actions)</h3>
+        <div class="action-stats">
+          <div class="action-stat">
+            <span class="label">Points:</span>
+            <span class="value">{{ playerData.isolation.totalPoints }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Shots:</span>
+            <span class="value">{{ playerData.isolation.totalShotAttempts }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Passes:</span>
+            <span class="value">{{ playerData.isolation.totalPasses }}</span>
+          </div>
+        </div>
+        
+        <!-- Shot Chart for Isolation -->
+        <div class="shot-chart" *ngIf="playerData.isolation.shots.length > 0">
+          <h4>Shot Locations</h4>
+          <div class="court">
+            <div 
+              *ngFor="let shot of playerData.isolation.shots" 
+              class="shot-dot"
+              [class.made]="shot.points > 0"
+              [class.missed]="shot.points === 0"
+              [style.left.px]="shot.loc[0] * 8 + 200"
+              [style.top.px]="shot.loc[1] * 8 + 50"
+              [title]="shot.points + ' points'">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-up -->
+      <div class="action-type-card" *ngIf="playerData.postUpCount > 0">
+        <h3>Post-up ({{ playerData.postUpCount }} actions)</h3>
+        <div class="action-stats">
+          <div class="action-stat">
+            <span class="label">Points:</span>
+            <span class="value">{{ playerData.postUp.totalPoints }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Shots:</span>
+            <span class="value">{{ playerData.postUp.totalShotAttempts }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Off-Ball Screen -->
+      <div class="action-type-card" *ngIf="playerData.offBallScreenCount > 0">
+        <h3>Off-Ball Screen ({{ playerData.offBallScreenCount }} actions)</h3>
+        <div class="action-stats">
+          <div class="action-stat">
+            <span class="label">Points:</span>
+            <span class="value">{{ playerData.offBallScreen.totalPoints }}</span>
+          </div>
+          <div class="action-stat">
+            <span class="label">Shots:</span>
+            <span class="value">{{ playerData.offBallScreen.totalShotAttempts }}</span>
+          </div>
+        </div>
+        
+        <!-- Shot Chart for Off-Ball Screen -->
+        <div class="shot-chart" *ngIf="playerData.offBallScreen.shots.length > 0">
+          <h4>Shot Locations</h4>
+          <div class="court">
+            <div 
+              *ngFor="let shot of playerData.offBallScreen.shots" 
+              class="shot-dot"
+              [class.made]="shot.points > 0"
+              [class.missed]="shot.points === 0"
+              [style.left.px]="shot.loc[0] * 8 + 200"
+              [style.top.px]="shot.loc[1] * 8 + 50"
+              [title]="shot.points + ' points'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player ID Input -->
+    <div class="player-input-section">
+      <h3>View Another Player</h3>
+      <div class="input-group">
+        <input 
+          type="number" 
+          [(ngModel)]="playerID" 
+          placeholder="Enter Player ID (0-9)"
+          min="0" 
+          max="9"
+          class="player-input">
+        <button (click)="loadPlayerData()" class="load-btn">Load Player</button>
+      </div>
+    </div>
+  </div>
+</div>

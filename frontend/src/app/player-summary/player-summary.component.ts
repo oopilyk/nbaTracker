@@ -8,6 +8,7 @@ import {
 import {ActivatedRoute} from '@angular/router';
 import {untilDestroyed, UntilDestroy} from '@ngneat/until-destroy';
 import {PlayersService} from '../_services/players.service';
+import {PlayerSummary} from './player-summary.interface';
 
 @UntilDestroy()
 @Component({
@@ -17,22 +18,44 @@ import {PlayersService} from '../_services/players.service';
   encapsulation: ViewEncapsulation.None,
 })
 export class PlayerSummaryComponent implements OnInit, OnDestroy {
+  playerData: PlayerSummary | null = null;
+  playerID: number = 0;
+  loading = true;
+  error: string | null = null;
 
   constructor(
     protected activatedRoute: ActivatedRoute,
     protected cdr: ChangeDetectorRef,
     protected playersService: PlayersService,
-  ) {
-
-  }
+  ) {}
 
   ngOnInit(): void {
-    this.playersService.getPlayerSummary(1).pipe(untilDestroyed(this)).subscribe(data => {
-      console.log(data.apiResponse);
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.playerID = params['playerID'] || 0;
+      this.loadPlayerData();
     });
   }
 
-  ngOnDestroy() {
+  loadPlayerData(): void {
+    this.loading = true;
+    this.error = null;
+    
+    this.playersService.getPlayerSummary(this.playerID)
+      .pipe(untilDestroyed(this))
+      .subscribe({
+        next: (response) => {
+          this.playerData = response.apiResponse;
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          this.error = 'Failed to load player data';
+          this.loading = false;
+          console.error('Error loading player data:', err);
+          this.cdr.detectChanges();
+        }
+      });
   }
 
+  ngOnDestroy() {}
 }
