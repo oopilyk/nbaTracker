@@ -44,6 +44,17 @@ export interface PlayerSummary {
   isolation: ActionTypeStats;
   postUp: ActionTypeStats;
   offBallScreen: ActionTypeStats;
+  // Rankings
+  totalShotAttemptsRank: number;
+  totalPointsRank: number;
+  totalPassesRank: number;
+  totalPotentialAssistsRank: number;
+  totalTurnoversRank: number;
+  totalPassingTurnoversRank: number;
+  pickAndRollCountRank: number;
+  isolationCountRank: number;
+  postUpCountRank: number;
+  offBallScreenCountRank: number;
 }
 
 export interface PlayerSummaryResponse {

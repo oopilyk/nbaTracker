@@ -47,6 +47,38 @@
       </div>
     </div>
 
+    <!-- Player Rankings -->
+    <div class="rankings-section">
+      <h2>🏆 Player Rankings</h2>
+      <div class="rankings-grid">
+        <div class="rank-card">
+          <div class="rank-value">#{{ playerData.totalPointsRank }}</div>
+          <div class="rank-label">Points Rank</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-value">#{{ playerData.totalShotAttemptsRank }}</div>
+          <div class="rank-label">Shot Attempts Rank</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-value">#{{ playerData.totalPassesRank }}</div>
+          <div class="rank-label">Passes Rank</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-value">#{{ playerData.totalPotentialAssistsRank }}</div>
+          <div class="rank-label">Assists Rank</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-value">#{{ playerData.totalTurnoversRank }}</div>
+          <div class="rank-label">Turnovers Rank</div>
+          <div class="rank-note">(lower is better)</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-value">#{{ playerData.pickAndRollCountRank }}</div>
+          <div class="rank-label">Pick & Roll Rank</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Action Type Breakdown -->
     <div class="action-types-section">
       <h2>Performance by Action Type</h2>
@@ -76,6 +108,16 @@
         <!-- Shot Chart for Pick & Roll -->
         <div class="shot-chart" *ngIf="playerData.pickAndRoll.shots.length > 0">
           <h4>Shot Locations</h4>
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-dot made"></span>
+              <span class="legend-text">Made Shot</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot missed"></span>
+              <span class="legend-text">Missed Shot</span>
+            </span>
+          </div>
           <div class="court">
             <div 
               *ngFor="let shot of playerData.pickAndRoll.shots" 
@@ -111,6 +153,16 @@
         <!-- Shot Chart for Isolation -->
         <div class="shot-chart" *ngIf="playerData.isolation.shots.length > 0">
           <h4>Shot Locations</h4>
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-dot made"></span>
+              <span class="legend-text">Made Shot</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot missed"></span>
+              <span class="legend-text">Missed Shot</span>
+            </span>
+          </div>
           <div class="court">
             <div 
               *ngFor="let shot of playerData.isolation.shots" 
@@ -157,6 +209,16 @@
         <!-- Shot Chart for Off-Ball Screen -->
         <div class="shot-chart" *ngIf="playerData.offBallScreen.shots.length > 0">
           <h4>Shot Locations</h4>
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-dot made"></span>
+              <span class="legend-text">Made Shot</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot missed"></span>
+              <span class="legend-text">Missed Shot</span>
+            </span>
+          </div>
           <div class="court">
             <div 
               *ngFor="let shot of playerData.offBallScreen.shots" 
