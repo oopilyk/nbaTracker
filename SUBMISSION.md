@@ -1,7 +1,7 @@
 # Submission Information
 
-Applicant Name:
+Applicant Name: Kyle Li
 
-Applicant Email Address:
+Applicant Email Address: kli95@jh.edu
 
-Deployed Project URL:
+Deployed Project URL: 

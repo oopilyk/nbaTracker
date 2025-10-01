@@ -14,10 +14,23 @@
 
   <!-- Player Data -->
   <div *ngIf="playerData && !loading" class="player-content">
-    <!-- Header -->
+    <!-- Player Header -->
     <div class="player-header">
       <h1>{{ playerData.name }}</h1>
       <div class="player-id">Player ID: {{ playerData.playerID }}</div>
+    </div>
+    
+    <!-- Player Selector - Tiny Under Header -->
+    <div class="player-selector-tiny">
+      <span class="switch-label">Switch to player:</span>
+      <input 
+        type="number" 
+        [(ngModel)]="playerID" 
+        placeholder="ID"
+        min="0" 
+        max="9"
+        class="player-input-tiny">
+      <button (click)="loadPlayerData()" class="load-btn-tiny">Go</button>
     </div>
 
     <!-- Overall Stats -->
@@ -49,7 +62,7 @@
 
     <!-- Player Rankings -->
     <div class="rankings-section">
-      <h2>🏆 Player Rankings</h2>
+      <h2>Player Rankings</h2>
       <div class="rankings-grid">
         <div class="rank-card">
           <div class="rank-value">#{{ playerData.totalPointsRank }}</div>
@@ -190,6 +203,32 @@
             <span class="value">{{ playerData.postUp.totalShotAttempts }}</span>
           </div>
         </div>
+        
+        <!-- Shot Chart for Post-up -->
+        <div class="shot-chart" *ngIf="playerData.postUp.shots.length > 0">
+          <h4>Shot Locations</h4>
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-dot made"></span>
+              <span class="legend-text">Made Shot</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot missed"></span>
+              <span class="legend-text">Missed Shot</span>
+            </span>
+          </div>
+          <div class="court">
+            <div 
+              *ngFor="let shot of playerData.postUp.shots" 
+              class="shot-dot"
+              [class.made]="shot.points > 0"
+              [class.missed]="shot.points === 0"
+              [style.left.px]="shot.loc[0] * 8 + 200"
+              [style.top.px]="shot.loc[1] * 8 + 50"
+              [title]="shot.points + ' points'">
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Off-Ball Screen -->
@@ -231,21 +270,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Player ID Input -->
-    <div class="player-input-section">
-      <h3>View Another Player</h3>
-      <div class="input-group">
-        <input 
-          type="number" 
-          [(ngModel)]="playerID" 
-          placeholder="Enter Player ID (0-9)"
-          min="0" 
-          max="9"
-          class="player-input">
-        <button (click)="loadPlayerData()" class="load-btn">Load Player</button>
       </div>
     </div>
   </div>
